@@ -71,6 +71,10 @@ public abstract class BaseCharacter implements Character {
         return (rng.nextInt(10) + 1) + magicalDefense;
     }
 
+    @Override
+    public String toString(){
+        return name + " the " + getClassName();
+    }
 
 
 }
