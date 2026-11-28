@@ -15,12 +15,12 @@ public class CharacterGenerator {
 
     //collect the character's name and lets the user choose one of the four classes
     public static Character createCharacter(Scanner scanner, Random rng, List<Character> loadedCharacters) {
-        String name = promptNonEmptyString(scanner, "Enter character name: ");
-        System.out.println("Choose a class: ");
-        System.out.println("1 - Dream Arc");
-        System.out.println("2 - Stars Arc");
-        System.out.println("3 - Infinity Arc");
-        System.out.println("4 - Black Moon Arc");
+        String name = promptNonEmptyString(scanner, "Let's create your character. Type the characters name: ");
+        System.out.println("Choose a Sailor Class: ");
+        System.out.println("1 - Dream Moon");
+        System.out.println("2 - Stars Moon");
+        System.out.println("3 - Infinity Moon");
+        System.out.println("4 - Black Moon");
 
 
         int classChoice = promptIntInRange(scanner, ">> ", 1, 4);
@@ -54,7 +54,8 @@ public class CharacterGenerator {
         if (loadedCharacters != null) {
             loadedCharacters.add(character);
         }
-        System.out.println("Created: " + character);
+        System.out.println("=====CHARACTER CREATED=====");
+        System.out.println(character);
         return character;
     }
 
@@ -68,7 +69,7 @@ public class CharacterGenerator {
             };
         }
 
-        // Prompts for an unused pool index while showing available options
+
         private static int promptUnusedPoolIndex(
                 Scanner scanner,
                 int poolSize,

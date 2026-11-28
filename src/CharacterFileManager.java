@@ -14,7 +14,7 @@ import java.util.Scanner;
 public class CharacterFileManager {
     public static void savedCharacters(Scanner scanner, List<Character> loadedCharacters) {
         if (loadedCharacters == null || loadedCharacters.isEmpty()) {
-            System.out.print("There are no saved characters in memory.");
+            System.out.println("There are no saved characters in memory.");
             return;
         }
 
@@ -45,7 +45,7 @@ public class CharacterFileManager {
        }
 
        if (!Files.exists(path) || !Files.isReadable(path)){
-           System.out.print("File not found or cannot be read: " + path.getFileName());
+           System.out.println("File not found or cannot be read: " + path.getFileName());
            return;
        }
 
@@ -61,14 +61,14 @@ public class CharacterFileManager {
 
                 String[] parts = line.split("\\|");
                 if (parts.length < 7) {
-                    System.out.print("Skipping incomplete line: " + line);
+                    System.out.println("Skipping incomplete line: " + line);
                     continue;
                 }
 
                 String className = parts[0].trim();
                 String name = parts[1].trim();
                 if (className.isEmpty() || name.isEmpty()) {
-                    System.out.print("Skipping line with missing class or name: " + line);
+                    System.out.println("Skipping line with missing class or name: " + line);
                     continue;
                 }
 
@@ -81,7 +81,7 @@ public class CharacterFileManager {
 
                     Character character = createSubclassInstance(className, name, rng);
                     if (character == null) {
-                        System.out.print("Skipping unknown class: " + className);
+                        System.out.println("Skipping unknown class: " + className);
                         continue;
                     }
 
@@ -140,17 +140,17 @@ public class CharacterFileManager {
 
     private static Path promptTxtPath(Scanner scanner, String prompt) {
         while (true) {
-            System.out.print(prompt);
+            System.out.println(prompt);
             String raw = scanner.nextLine().trim();
             if (raw.isEmpty()) {
-                System.out.print("Filename cannot be blank");
+                System.out.println("Filename cannot be blank");
                 continue;
             }
             String normalized = raw.toLowerCase(Locale.ROOT).endsWith(".txt") ? raw : raw + ".txt";
             try {
                 Path path = Paths.get(normalized);
                 if (path.getFileName() == null || path.getFileName().toString().equals(".txt")) {
-                    System.out.print("Enter a valid filename.");
+                    System.out.println("Enter a valid filename.");
                     continue;
                 }
                 return path;

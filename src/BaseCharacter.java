@@ -81,14 +81,16 @@ public abstract class BaseCharacter implements Character {
    private String formatRoll(int dieRoll, int statModifier){
         int total = dieRoll + statModifier;
         if(statModifier < 0){
-            return name + "rolls a " + dieRoll + " - " + Math.abs(statModifier) + " for a total of " + total + ".";
+            return name + " rolls a " + dieRoll + " - " + Math.abs(statModifier) + " for a total of " + total + ".";
         }
         return name + " rolls a " + dieRoll + " + " + statModifier + " for a total of " + total + ".";
    }
 
    @Override
-   public String toString(){
-       return getName() + " (" + getClassName() + ") - Accuracy: " + getAccuracy()
+   public String toString() {
+       return "Character Name: " + getName()
+               + "\nSailor Class: " + getClassName()
+               + "\nAccuracy: " + getAccuracy()
                + ", Attack: " + getAttack()
                + ", Physical Defense: " + getPhysicalDefense()
                + ", Magical Defense: " + getMagicalDefense()
