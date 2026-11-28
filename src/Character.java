@@ -1,7 +1,5 @@
 public interface Character {
     String getName();
-    void setName(String name);
-
     String getClassName();
 
     int getAccuracy();
@@ -19,10 +17,10 @@ public interface Character {
     int getSpeed();
     void setSpeed(int speed);
 
-    int rollAttack();
-    int rollDamage();
-    int rollPhysicalDefense();
-    int rollMagicalDefense();
+    String rollAttack();
+    String rollDamage();
+    String rollPhysicalDefense();
+    String rollMagicalDefense();
 
 
 

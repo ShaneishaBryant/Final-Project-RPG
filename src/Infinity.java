@@ -11,7 +11,7 @@ public class Infinity extends BaseCharacter{
     }
 
     @Override
-    public int rollDamage(){
+    public String rollDamage(){
         return super.rollDamage() + 2;
     }
 }

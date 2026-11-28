@@ -12,7 +12,7 @@ public class Stars extends BaseCharacter{
     }
 
     @Override
-    public int rollAttack(){
+    public String rollAttack(){
         return super.rollAttack() + 2;
     }
 }

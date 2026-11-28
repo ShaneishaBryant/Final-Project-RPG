@@ -17,64 +17,83 @@ public abstract class BaseCharacter implements Character {
         this.rng = rng;
     }
 
-    @Override
+
     public String getName() {
         return name;
     }
-    @Override
+
     public void setName(String name){this.name = name;}
 
-    @Override
+
     public int getAccuracy(){return accuracy;}
-    @Override
+
     public void setAccuracy(int accuracy){this.accuracy = accuracy;}
 
-    @Override
+
     public int getAttack(){return attack;}
-    @Override
+
     public void setAttack(int attack){this.attack = attack;}
 
-    @Override
+
     public int getPhysicalDefense(){return physicalDefense;}
-    @Override
+
     public void setPhysicalDefense(int physicalDefense){this.physicalDefense = physicalDefense;}
 
-    @Override
+
     public int getMagicalDefense(){return magicalDefense;}
-    @Override
+
     public void setMagicalDefense(int magicalDefense){this.magicalDefense = magicalDefense;}
 
-    @Override
+
     public int getSpeed(){return speed;}
-    @Override
+
     public void setSpeed(int speed){this.speed = speed;}
+
+
+
 
 
     //Rolls 1- 10 and add the corresponding stat
     @Override
-    public int rollAttack(){
-        return (rng.nextInt(10) + 1) + accuracy;
+    public String rollAttack(){
+     int roll = rng.nextInt(10) + 1;
+     return formatRoll(roll, accuracy);
     }
 
     @Override
-    public int rollDamage(){
-        return (rng.nextInt(10) + 1) + attack;
+    public String rollDamage(){
+        int roll = rng.nextInt(10) + 1;
+        return formatRoll(roll, attack);
     }
 
     @Override
-    public int rollPhysicalDefense(){
-        return (rng.nextInt(10) + 1) + physicalDefense;
+    public String rollPhysicalDefense(){
+        int roll = rng.nextInt(10) + 1;
+        return formatRoll(roll, physicalDefense);
     }
 
     @Override
-    public int rollMagicalDefense(){
-        return (rng.nextInt(10) + 1) + magicalDefense;
+    public String rollMagicalDefense(){
+        int roll = rng.nextInt(10) + 1;
+        return formatRoll(roll, magicalDefense);
     }
 
-    @Override
-    public String toString(){
-        return name + " the " + getClassName();
-    }
+   private String formatRoll(int dieRoll, int statModifier){
+        int total = dieRoll + statModifier;
+        if(statModifier < 0){
+            return name + "rolls a " + dieRoll + " - " + Math.abs(statModifier) + " for a total of " + total + ".";
+        }
+        return name + " rolls a " + dieRoll + " + " + statModifier + " for a total of " + total + ".";
+   }
+
+   @Override
+   public String toString(){
+       return getName() + " (" + getClassName() + ") - Accuracy: " + getAccuracy()
+               + ", Attack: " + getAttack()
+               + ", Physical Defense: " + getPhysicalDefense()
+               + ", Magical Defense: " + getMagicalDefense()
+               + ", Speed: " + getSpeed();
+   }
 
 
 }

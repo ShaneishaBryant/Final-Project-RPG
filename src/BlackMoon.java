@@ -11,7 +11,7 @@ public class BlackMoon extends BaseCharacter{
     }
 
     @Override
-    public int rollPhysicalDefense(){
+    public String rollPhysicalDefense(){
         return super.rollPhysicalDefense() + 2;
     }
 }

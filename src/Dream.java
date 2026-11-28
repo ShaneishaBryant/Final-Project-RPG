@@ -12,7 +12,7 @@ public class Dream extends BaseCharacter{
     }
 
     @Override
-    public int rollMagicalDefense(){
+    public String rollMagicalDefense(){
         return super.rollMagicalDefense() + 2;
     }
 }
